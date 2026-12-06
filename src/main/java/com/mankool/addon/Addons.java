@@ -21,9 +21,6 @@ public class Addons extends MeteorAddon {
         // Modules
         Modules.get().add(new HighwayFly());
 
-        // Commands
-        //Commands.add(new CommandExample());
-
         // HUD
         //Hud.get().register(HudExample.INFO);
     }

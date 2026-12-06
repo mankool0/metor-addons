@@ -27,21 +27,21 @@ class CoordinateTest {
 
     @Test
     void aNegativeCoordinateCanBeSetAndLoaded() {
-        assertTrue(settable("-3295500"));
-        assertTrue(settable("3712000"));
+        assertTrue(settable("-12345"));
+        assertTrue(settable("678"));
         assertTrue(settable("0"));
     }
 
     @Test
     void onlyDigitsAndMinusAreTyped() {
-        assertEquals("-3295500", typed("-3,295,500"));
+        assertEquals("-12345", typed("-12,345"));
         assertEquals("12", typed("1a2 "));
         assertFalse(settable("12.5"));
     }
 
     @Test
     void theWholeMustBeAWholeNumberInTheWorld() {
-        assertEquals(-3_295_500, Coordinate.parse("-3295500"));
+        assertEquals(-12_345, Coordinate.parse("-12345"));
         assertEquals(42, Coordinate.parse(" 42 "));
         assertTrue(Double.isNaN(Coordinate.parse("")));
         assertTrue(Double.isNaN(Coordinate.parse("-")));
