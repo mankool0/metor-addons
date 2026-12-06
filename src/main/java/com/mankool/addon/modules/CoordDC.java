@@ -51,7 +51,7 @@ public class CoordDC extends Module {
     private void onTick(TickEvent.Post event) {
         if (mc.player == null) return;
 
-        Vec3d playerPos = mc.player.getPos();
+        Vec3d playerPos = new Vec3d(mc.player.getX(), mc.player.getY(), mc.player.getZ());
         BlockPos target = targetPos.get();
         Vec3d targetVec = new Vec3d(target.getX(), target.getY(), target.getZ());
 

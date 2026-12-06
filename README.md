@@ -1,6 +1,6 @@
 # mankool's Meteor Addons
 
-A collection of custom addons for Meteor Client (Minecraft 1.21.1).
+A collection of custom addons for Meteor Client (Minecraft 1.21.11).
 
 ## Modules
 
@@ -20,3 +20,5 @@ git clone https://github.com/mankool0/metor-addons
 cd metor-addons
 ./gradlew build
 ```
+
+The build needs Java 25 to run Gradle; the addon itself runs on the Java 21 Minecraft uses.
