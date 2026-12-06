@@ -1,6 +1,9 @@
 name: Build Pull Request Artifacts
 on: pull_request
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -9,34 +12,21 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-            persist-credentials: false
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+          persist-credentials: false
 
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: 21
+          java-version: 25
 
-      - name: Checkout Meteor Client
-        uses: actions/checkout@v4
-        with:
-          repository: mankool0/meteor-client
-          path: meteor-client
-          persist-credentials: false
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-      - name: Build and Install Meteor Client
-        run: |
-          cd meteor-client
-          ./gradlew publishToMavenLocal
-          cd ..
-
-      - name: Build with Gradle
+      - name: Build and test
         run: ./gradlew build
 
-      - name: Release
+      - name: Upload the jar
         uses: actions/upload-artifact@v4
         with:
           name: Artifacts

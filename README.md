@@ -31,7 +31,8 @@ them are dug through, narrow, or unfinished.
 
 ## Installation
 
-1. Download the latest release from the [Releases](https://github.com/mankool0/metor-addons/releases) page
+1. Download the jar from the [Releases](https://github.com/mankool0/metor-addons/releases) page: every branch has a
+   dev build, rebuilt on each push (this one is `snapshot-highway-flight`)
 2. Place the JAR file in your `.minecraft/mods` folder alongside Meteor Client
 3. Launch Minecraft
 

@@ -1,9 +1,18 @@
-name: Publish Development Build
-on: push
+name: Development Build
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+concurrency:
+  group: dev-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout Repository
@@ -11,37 +20,31 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: 21
+          java-version: 25
 
-      - name: Checkout Meteor Client
-        uses: actions/checkout@v4
-        with:
-          repository: mankool0/meteor-client
-          path: meteor-client
-          persist-credentials: false
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-      - name: Build and Install Meteor Client
-        run: |
-          cd meteor-client
-          ./gradlew publishToMavenLocal
-          cd ..
-
-      - name: Build with Gradle
+      - name: Build and test
         run: ./gradlew build
 
-      - name: Release
-        uses: softprops/action-gh-release@v2
+      - name: Upload the jar
+        uses: actions/upload-artifact@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          tag_name: snapshot
-          name: Dev Build
-          prerelease: true
-          files: |
-            ./build/libs/*.jar
+          name: ${{ github.ref_name == 'master' && 'jar' || format('jar-{0}', github.ref_name) }}
+          path: build/libs/*.jar
+
+      - name: Publish the branch's dev build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ "$BRANCH" = master ]; then tag=snapshot; else tag="snapshot-${BRANCH//\//-}"; fi
+          gh release delete "$tag" --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
+          gh release create "$tag" build/libs/*.jar --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Dev Build ($BRANCH)" \
+            --notes "Built from $BRANCH at $GITHUB_SHA. Put the jar in .minecraft/mods next to Meteor Client for Minecraft 1.21.11."
