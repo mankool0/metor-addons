@@ -1,6 +1,6 @@
 package com.mankool.addon;
 
-import com.mankool.addon.modules.CoordDC;
+import com.mankool.addon.highway.HighwayFly;
 import com.mojang.logging.LogUtils;
 import meteordevelopment.meteorclient.addons.GithubRepo;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
@@ -19,7 +19,7 @@ public class Addons extends MeteorAddon {
         LOG.info("Initializing mankool's Meteor Addons");
 
         // Modules
-        Modules.get().add(new CoordDC());
+        Modules.get().add(new HighwayFly());
 
         // Commands
         //Commands.add(new CommandExample());

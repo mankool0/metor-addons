@@ -2,9 +2,13 @@
   "required": true,
   "package": "com.mankool.addon.mixin",
   "compatibilityLevel": "JAVA_21",
-  //"client": [
-  //  "com.mankool.addon.mixin.ExampleMixin"
-  //],
+  "client": [
+    "ClientPlayerEntityAccessor",
+    "ClientPlayerEntityMixin",
+    "EntityAccessor",
+    "EntityMixin",
+    "LivingEntityMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
